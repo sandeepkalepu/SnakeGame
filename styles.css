@@ -1,0 +1,151 @@
+:root {
+  --background: #f5f5f5;
+  --panel: #ffffff;
+  --border: #d6d6d6;
+  --text: #202020;
+  --board-bg: #d9d9d9;
+  --cell: #ededed;
+  --snake: #1f1f1f;
+  --food: #c53a2f;
+  --cell-size: 18px;
+  --grid-size: 20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: min(100%, 520px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.hud p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: #f9f9f9;
+  color: inherit;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), var(--cell-size));
+  grid-template-rows: repeat(var(--grid-size), var(--cell-size));
+  gap: 1px;
+  width: fit-content;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+  touch-action: none;
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  background: var(--cell);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.touch-controls {
+  margin-top: 14px;
+  width: fit-content;
+  display: none;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 46px);
+  gap: 6px;
+}
+
+.touch-controls button {
+  padding: 0;
+}
+
+[data-direction="up"] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+[data-direction="left"] {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+[data-direction="down"] {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+[data-direction="right"] {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls {
+    display: grid;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --cell-size: 14px;
+  }
+
+  body {
+    padding: 12px;
+  }
+}

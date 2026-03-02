@@ -1,0 +1,10 @@
+{
+  "name": "snake-game",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test"
+  }
+}
